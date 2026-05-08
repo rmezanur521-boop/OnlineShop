@@ -1,0 +1,53 @@
+﻿@using OnlineShop.Models;
+@using X.PagedList.Mvc.Core
+@model X.PagedList.IPagedList<Product>
+@{
+    ViewData["Title"] = "Home Page";
+}
+<br />
+<br />
+<div class="row">
+    @foreach (var product in Model)
+    {
+        <div class="col-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4 class="my-0 ">
+                        <label style="font:23px; color:steelblue">@product.Name</label>
+                    </h4>
+                </div>
+                <img src="~/@product.Image" class="card-img-top" style="height:300px" alt="card-Image" />
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label style="font-weight:normal; color:blue;"><b> Price: @product.Price</b></label>
+                        <a asp-action="Details" asp-controller="Home" asp-route-id="@product.Id" class="btn btn-success">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    }
+</div>
+<div>
+    @Html.PagedListPager(Model, c => "/Customer/Home/Index?page=" + c,
+    PagedListRenderOptions.MinimalWithItemCountText)
+</div>
+
+@section Scripts {
+    <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            // Check for Save
+            var save = '@TempData["save"]';
+            if (save) { alertify.success(save); }
+
+            // Check for Edit
+            var edit = '@TempData["edit"]';
+            if (edit) { alertify.success(edit); }
+
+            // Check for Delete
+            var del = '@TempData["delete"]';
+            if (del) { alertify.error(del); } // Use .error for deletions (usually red)
+        });
+    </script>
+}

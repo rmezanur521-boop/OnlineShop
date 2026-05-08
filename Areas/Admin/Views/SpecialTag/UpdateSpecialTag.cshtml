@@ -1,0 +1,38 @@
+﻿@model OnlineShop.Models.SpecialTag
+
+@{
+    ViewData["Title"] = "Update Special Tag";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4>Update Special Tag</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="UpdateSpecialTag" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="text-danger mb-3" asp-validation-summary="All"></div>
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name" class="form-control" />
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success"><i class="fa-solid fa-floppy-disk"></i> Update</button>
+                            <a class="btn btn-secondary mt-2" asp-action="Index">Back to List</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("~/Views/Shared/_ValidationScriptsPartial.cshtml");
+    }
+}

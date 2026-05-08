@@ -1,0 +1,122 @@
+﻿@model OnlineShop.Models.Product
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-plus"></i> Add New Product</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" enctype="multipart/form-data" method="post">
+                        <div class="text-danger mb-lg-5">@ViewBag.message</div>
+                        <div asp-validation-summary="All" class="text-danger mb-4"></div>
+
+                        <!-- Name -->
+                        <div class="form-group row mb-3">
+                            <label asp-for="Name" class="col-md-3 col-form-label text-end"></label>
+                            <div class="col-md-9">
+                                <input asp-for="Name" class="form-control" placeholder="Product Name" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group row mb-3">
+                            <label asp-for="Description" class="col-md-3 col-form-label text-end"></label>
+                            <div class="col-md-9">
+                                <textarea asp-for="Description" class="form-control" rows="4"
+                                          placeholder="Write product description here..."></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="form-group row mb-3">
+                            <label asp-for="Price" class="col-md-3 col-form-label text-end"></label>
+                            <div class="col-md-9">
+                                <input asp-for="Price" type="number" step="0.01" class="form-control" placeholder="0.00" />
+                                <span asp-validation-for="Price" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Image -->
+                        <div class="form-group row mb-3">
+                            <label class="col-md-3 col-form-label text-end">Product Image</label>
+                            <div class="col-md-9">
+                                <input class="form-control" type="file" name="Image">
+                                <small class="form-text text-muted">Allowed: JPG, PNG, WebP (Max 5MB recommended)</small>
+                                <span asp-validation-for="Image" class="text-danger"></span>
+                            </div>
+                        </div>
+                     
+
+                        <!-- Colour -->
+                        <div class="form-group row mb-3">
+                            <label asp-for="Colour" class="col-md-3 col-form-label text-end"></label>
+                            <div class="col-md-9">
+                                <input asp-for="Colour" class="form-control" placeholder="e.g. Black, Red, Blue" />
+                                <span asp-validation-for="Colour" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Product Type -->
+                        <div class="form-group row mb-3">
+                            <label asp-for="ProductTypeId" class="col-md-3 col-form-label text-end"></label>
+                            <div class="col-md-9">
+                                <select asp-for="ProductTypeId" class="form-select" asp-items="ViewBag.ProductTypes">
+                                    <option value="">-- Select Product Type --</option>
+                                </select>
+                                <span asp-validation-for="ProductTypeId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Special Tag -->
+                        <div class="form-group row mb-3">
+                            <label asp-for="SpecialTag.Name" class="col-md-3 col-form-label text-end"></label>
+                            <div class="col-md-9">
+                                <select asp-for="SpecialTagId" class="form-select" asp-items="ViewBag.SpecialTags">
+                                    <option value="">-- Select Special Tag --</option>
+                                </select>
+                                <span asp-validation-for="SpecialTagId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Is Available -->
+                        <div class="form-group row mb-4">
+                            <div class="col-md-3"></div>
+                            <div class="col-md-9">
+                                <div class="form-check">
+                                    <input asp-for="IsAvailable" type="checkbox" class="form-check-input" />
+                                    <label asp-for="IsAvailable" class="form-check-label"></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="form-group row">
+                            <div class="col-md-3"></div>
+                            <div class="col-md-9">
+                                <button type="submit" class="btn btn-success btn-lg px-5">
+                                    <i class="fas fa-save"></i> Save Product
+                                </button>
+                                <a asp-action="Index" class="btn btn-secondary btn-lg px-5 ms-3">
+                                    Cancel
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("~/Views/Shared/_ValidationScriptsPartial.cshtml");
+    }
+}

@@ -1,0 +1,25 @@
+﻿@model OnlineShop.Models.ProductType
+
+@{
+    ViewData["Title"] = "Type Details";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h4><i class="fas fa-info-circle me-2"></i>Type Details</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-4">ID</dt>
+                <dd class="col-sm-8">@Model.Id</dd>
+
+                <dt class="col-sm-4">CategoryId</dt>
+                <dd class="col-sm-8">@Model.ProductName</dd>
+            </dl>
+        </div>
+        <div class="card-footer">
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>

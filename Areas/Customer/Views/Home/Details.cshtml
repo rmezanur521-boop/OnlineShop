@@ -1,0 +1,152 @@
+﻿@model OnlineShop.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+@using OnlineShop.Utility
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+
+    List<Product> products = HttpContextAccessor.HttpContext.Session
+    .Get<List<Product>>("products");
+    Product product = null;
+    if (products != null)
+    {
+        product = products.FirstOrDefault(x => x.Id == Model.Id);
+    }
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <div class="d-flex justify-content-center align-items-center">
+                        <h4 class="mb-0">
+                            <i class="fas fa-info-circle me-2"></i> Product Details
+                        </h4>
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="row">
+                        <!-- Left: Image -->
+                        <div class="col-md-5 text-center mb-4 mb-md-0">
+                            @if (!string.IsNullOrEmpty(Model?.Image))
+                            {
+                                <div class="position-relative">
+                                    <img src="~/@Model.Image"
+                                         alt="@Model.Name"
+                                         class="img-fluid rounded-3 shadow"
+                                         style="max-height: 380px; object-fit: contain; width: 100%;" />
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="border border-2 border-dashed rounded-3 d-flex align-items-center justify-content-center bg-light"
+                                     style="height: 380px;">
+                                    <div class="text-center text-muted">
+                                        <i class="fas fa-image fa-4x mb-3"></i>
+                                        <p class="mb-0">No Image Available</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Right: Product Information -->
+                        <div class="col-md-7">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h2 class="fw-bold text-dark mb-0">@Model.Name</h2>
+                                @if (Model.IsAvailable)
+                                {
+                                    <span class="badge bg-success fs-6 px-3 py-2">
+                                        <i class="fas fa-check-circle"></i> In Stock
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger fs-6 px-3 py-2">
+                                        <i class="fas fa-times-circle"></i> Out of Stock
+                                    </span>
+                                }
+                            </div>
+
+                            <div class="mb-4">
+                                <h3 class="text-primary fw-bold mb-1">
+                                    @Model.Price.ToString("C")
+                                </h3>
+                                @if (Model.ProductType != null)
+                                {
+                                    <span class="badge bg-secondary me-2">@Model.ProductType.ProductName</span>
+                                }
+                                @if (Model.SpecialTag != null)
+                                {
+                                    <span class="badge bg-info">@Model.SpecialTag.Name</span>
+                                }
+                            </div>
+
+                            <!-- Colour -->
+                            @if (!string.IsNullOrEmpty(Model.Colour))
+                            {
+                                <div class="mb-3">
+                                    <strong>Colour:</strong>
+                                    <span class="ms-2">@Model.Colour</span>
+                                </div>
+                            }
+
+                            <!-- Description -->
+                            <div class="mb-4">
+                                <h5 class="fw-semibold text-dark mb-2">
+                                    <i class="fas fa-align-left me-2"></i> Description
+                                </h5>
+                                <div class="border-start border-3 border-primary ps-3">
+                                    <p class="text-muted lh-lg">@Model.Description</p>
+                                </div>
+                            </div>
+
+                            <!-- Additional Info -->
+                            <div class="row g-3 text-muted small">
+                                @if (Model.ProductType != null)
+                                {
+                                    <div class="col-6">
+                                        <strong>Category:</strong>
+                                        <span class="text-dark">@Model.ProductType.ProductName</span>
+                                    </div>
+                                }
+                             
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 d-flex justify-content-between align-items-center">
+                                <form asp-action="Details" method="post">
+                                    <input type="hidden" asp-for="Id" />
+                                    @if (product != null)
+                                    {
+                                        <button type="submit" class="btn btn-danger form-control" asp-controller="Home" asp-action="Remove" asp-route-id="@Model.Id">Remove to Cart</button>
+                                    }
+                                    else
+                                    {
+                                    <button type="submit" class="btn btn-success">
+                                        Add To Cart
+                                    </button>
+                                    }
+                                </form>
+
+                                <a asp-action="Index" class="btn btn-secondary px-4">
+                                    <i class="fas fa-list me-2"></i> Back to List
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("~/Views/Shared/_ValidationScriptsPartial.cshtml");
+    }
+}

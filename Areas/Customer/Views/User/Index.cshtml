@@ -1,0 +1,79 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model List<ApplicationUser>
+
+
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Users List</h3>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="fas fa-plus"></i> Crate User
+        </a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <table class="table table-hover table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.FirstName @item.LastName</td>
+                            <td>@item.UserName</td>
+                            @if (@item.LockoutEnd > DateTime.Now && item.LockoutEnd != null)
+                            {
+                                <td>Inactive</td>
+                                <td>
+                                    <a asp-action="Active" asp-route-id="@item.Id" class="btn btn-warning btn-sm"><i class="fa-solid fa-check"></i></a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></a>
+                                </td>
+                            }
+                            else
+                            {
+                            <td>Active</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm"><i class="fa-solid fa-eye"></i></a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm"><i class="fa-regular fa-pen-to-square"></i></a>
+                                    <a asp-action="Lockout" asp-route-id="@item.Id" class="btn btn-danger btn-sm"><i class="fa fa-lock"></i></a>
+                            </td>
+                            }
+                                
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            // Check for Save
+            var save = '@TempData["save"]';
+            if (save) { alertify.success(save); }
+
+            // Check for Edit
+            var edit = '@TempData["edit"]';
+            if (edit) { alertify.success(edit); }
+
+            // Check for Delete
+            var del = '@TempData["delete"]';
+            if (del) { alertify.error(del); } // Use .error for deletions (usually red)
+        });
+    </script>
+}

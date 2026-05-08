@@ -1,0 +1,66 @@
+﻿@using OnlineShop.Models
+@model List<Product>
+
+@{
+    ViewData["Title"] = "Cart";
+}
+<h1>Your Cart</h1>
+<br />
+<br />
+<div class="row">
+<table class="table table-hover table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>
+                Image
+            </th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Type</th>
+            <th>color</th>
+            <th>Action</th>
+        </tr>
+
+        </thead>
+        <tbody>
+            @foreach(var item in Model)
+            {
+            <tr>
+                <td>
+                    <img src="~/@item.Image" style="width:200px; height:150px" />
+                </td>
+                <td>@item.Name</td>
+                <td>@item.Price</td>
+                <td>@item.ProductType.ProductName</td>
+                <td>@item.Colour</td>
+                <td>
+                   <a asp-action="Remove" asp-controller="Home" asp-route-id="@item.Id" class="btn btn-danger"><i class="fa-solid fa-trash"></i></a>
+               
+                </td>
+            </tr> 
+            }
+
+        </tbody>
+</table>
+</div>
+<div class="row mt-4">
+    <div class="col-md-6 text-start">
+        <a asp-action="Index" asp-controller="Home" class="btn btn-secondary px-4">
+            <i class="fas fa-arrow-left me-2"></i> Back to List
+        </a>
+    </div>
+
+    <div class="col-md-6 text-end">
+        <div class="card border-0 shadow-sm p-3">
+            <h4 class="text-muted">Order Summary</h4>
+            <hr />
+            <h3 class="fw-bold">Grand Total: @Model.Sum(b => b.Price).ToString("C")</h3>
+
+            <div class="mt-3">
+                <a asp-area="Customer" asp-action="Checkout" asp-controller="Order" class="btn btn-primary btn-lg w-100">
+                    Proceed to Checkout <i class="fas fa-shopping-cart ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

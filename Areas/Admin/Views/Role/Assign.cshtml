@@ -1,0 +1,62 @@
+﻿@model OnlineShop.Areas.Admin.Models.RoleUserViewModel
+@{
+    ViewData["Title"] = "Assign";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-plus"></i> Add New Product</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Assign" enctype="multipart/form-data" method="post">
+                        <div class="text-danger mb-lg-5">@ViewBag.message</div>
+                        <div asp-validation-summary="All" class="text-danger mb-4"></div>
+
+                        <!-- Product Type -->
+                        <div class="form-group row mb-3">
+                            <label asp-for="UserId" class="col-md-3 col-form-label text-end"></label>
+                            <div class="col-md-9">
+                                <select asp-for="UserId" class="form-select" asp-items="ViewBag.UserId">
+                                    <option value="">-- Select User Name --</option>
+                                </select>
+                                <span asp-validation-for="UserId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Special Tag -->
+                        <div class="form-group row mb-3">
+                            <label asp-for="RoleId" class="col-md-3 col-form-label text-end"></label>
+                            <div class="col-md-9">
+                                <select asp-for="RoleId" class="form-select" asp-items="ViewBag.RoleId">
+                                    <option value="">-- Select Role Name --</option>
+                                </select>
+                                <span asp-validation-for="RoleId" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <!-- Buttons -->
+                        <div class="form-group row">
+                            <div class="col-md-3"></div>
+                            <div class="col-md-9">
+                                <button type="submit" class="btn btn-success btn-lg px-5">
+                                    <i class="fas fa-save"></i> Asingn
+                                </button>
+                                <a asp-action="Index" class="btn btn-secondary btn-lg px-5 ms-3">
+                                    Cancel
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("~/Views/Shared/_ValidationScriptsPartial.cshtml");
+    }
+}

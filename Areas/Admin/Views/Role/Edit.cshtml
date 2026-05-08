@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Edte";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="text-white">Update Role</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" id="role_form" method="post">
+                        <div class="text-danger mb-3" asp-validation-summary="ModelOnly"></div>
+                        <h4>@ViewBag.message</h4>
+                        <div class="mb-3">
+                            <input value="@ViewBag.Id" hidden  />
+                            <label class="form-label">Name</label>
+                            <input type="text" value="@ViewBag.name" placeholder="Enter role name" id="name" name="name" class="form-control" />
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">Update Role</button>
+                            <a class="btn btn-secondary mt-2" asp-action="Index">Cancel</a>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("~/Views/Shared/_ValidationScriptsPartial.cshtml");
+    }
+}
